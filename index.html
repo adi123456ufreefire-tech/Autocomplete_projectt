@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Autocomplete Engine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">DATA STRUCTURES PROJECT</div>
+      <h1>Smart Autocomplete Engine</h1>
+      <p>Type a word prefix and get instant suggestions ranked by frequency.</p>
+    </section>
+
+    <section class="search-panel">
+      <label for="userId">User ID</label>
+      <input id="userId" type="text" value="student01" maxlength="30">
+      <label for="searchInput">Search anything</label>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="text" placeholder="Start typing, e.g. pro..." autocomplete="off">
+        <span class="shortcut">LIVE</span>
+      </div>
+      <div id="status" class="status">Suggestions will appear as you type.</div>
+      <ul id="suggestions" class="suggestions"></ul>
+    </section>
+
+    <section class="history-panel">
+      <div>
+        <h2>Recent searches</h2>
+        <p>Stored separately for each User ID using a hash map.</p>
+      </div>
+      <ul id="history" class="history-list"><li class="muted">No searches yet.</li></ul>
+    </section>
+
+    <section class="info-grid">
+      <article><span class="number">01</span><h3>Trie</h3><p>Stores words character by character and finds all words matching a prefix.</p></article>
+      <article><span class="number">02</span><h3>Max-Heap</h3><p>Ranks matching words by frequency and returns the top five results.</p></article>
+      <article><span class="number">03</span><h3>Hash Map</h3><p>Maps each user ID to their recent search history for personalization.</p></article>
+    </section>
+    <footer>Custom Autocomplete Engine · Python + Flask</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
